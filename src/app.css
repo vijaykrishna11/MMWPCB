@@ -1,0 +1,11 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+#nprogress .bar {
+	height: 4px;
+}
+
+.btn-link {
+	text-decoration: none;
+}

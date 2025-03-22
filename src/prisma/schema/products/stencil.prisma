@@ -1,0 +1,49 @@
+model Stencil {
+   id        String   @id
+   createdAt DateTime @default(now())
+   updatedAt DateTime @updatedAt
+
+   name     String
+   fileName String?
+
+   buildTime    Int
+   weight       Float
+   initialPrice Float?
+   finalPrice   Float?
+
+   type       STType
+   multiLevel Boolean
+   side       STSide
+
+   length    Float
+   width     Float
+   quantity  Int
+   thickness Float
+
+   existingFiducials STExistingFiducials
+   electroPolishing  Boolean
+   specialRequests   String
+
+   orderId String
+   order   Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+   fabricationStatuses ProductFabricationStatus[]
+}
+
+enum STType {
+   FRAMEWORK
+   NON_FRAMEWORK
+}
+
+enum STSide {
+   TOP_SIDE
+   BOTTOM_SIDE
+   TOP_BOTTOM_SINGLE
+   TOP_BOTTOM_SEPARATE
+}
+
+enum STExistingFiducials {
+   HALF_LASERED
+   LASERED_THROUGH
+   NONE
+}
